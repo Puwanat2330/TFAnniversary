@@ -1222,15 +1222,9 @@
         }
         const database = firebase.database();
 
-        const RESET_KEY = "memories_reset_141026_done";
 
-        function resetMemoriesOnce() {
-            if (!localStorage.getItem(RESET_KEY)) {
-                database.ref('memories').remove()
-                    .then(() => localStorage.setItem(RESET_KEY, "true"))
-                    .catch(() => {});
-            }
-        }
+
+
 
         // --- ระบบรหัสผ่านปลดล็อกหน้าเว็บ ---
         let currentPasscode = "";
@@ -1247,7 +1241,7 @@
                 setTimeout(() => {
                     document.getElementById('lock-screen').style.display = 'none';
                     document.getElementById('main-content').style.display = 'block';
-                    resetMemoriesOnce();
+
                     listenToCloudData();
                 }, 300);
             } else if (currentPasscode.length === 6) {
